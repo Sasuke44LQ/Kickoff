@@ -1,0 +1,18 @@
+# Riesgos del proyecto
+
+| ID | Riesgo | Impacto | Mitigación | Responsable sugerido | Estado |
+|---|---|---|---|---|---|
+| R1 | Elegir un problema que no resuelva una necesidad real de la comunidad | Alto | Validar el problema con al menos un comercio antes de implementar (ADR-001) | Jose (PM/PO) | Mitigado — decisión tomada |
+| R2 | Pérdida de ventas por no sincronizar la cola | Alto | Cola outbox persistente, indicador visible en UI y política de respaldo por decidir | Frank + Luis Miguel (Backend) y Alain (Frontend) | Abierto |
+| R3 | Conflictos de stock entre dispositivos | Medio | Regla de resolución documentada y probada antes de habilitar multidispositivo | Frank + Luis Miguel (Backend) | Abierto |
+| R4 | Slint no cubre las necesidades de UI del comercio | Medio | ADR-004 decide Slint; validar build y arranque sin red en el Sprint 0; iced como respaldo | Alain (Frontend) + Frank | Mitigado — decisión tomada, validación pendiente |
+| R5 | Capacidad real inferior a 26 puntos (6 personas, disponibilidad pendiente) | Medio | Confirmar disponibilidad antes del primer sprint; reducir H4 a MVP si hace falta | Jose (PM) | Abierto |
+| R6 | Usernames de GitHub y disponibilidad pendientes | Medio | Completar `docs/equipo.md` antes de crear issues con `--assignee` | Jose (PM/PO) | Abierto |
+| R7 | La sincronización depende de red (riesgo inherente) | Alto | La app debe ser totalmente usable sin red; la red solo se usa para sincronizar | Frank + Luis Miguel (Backend) y William (QA) | Aceptado y mitigado por diseño |
+| R8 | PM acumula Product Owner y Scrum Master | Medio | Impedimentos en el tablero; William guardián de la DoD; Roymar guardián del flujo; facilitación de retrospectiva rotada | Jose (PM) | Aceptado con mitigación (ADR-007) |
+
+## Notas de seguimiento
+
+- Revisar esta tabla en cada retrospectiva.
+- Todo riesgo que se convierta en incidente debe quedar vinculado a una issue.
+- Se añaden riesgos nuevos cuando aparecen decisiones pendientes (por ejemplo, privacidad de datos o respaldos).
