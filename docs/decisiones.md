@@ -138,3 +138,22 @@ Ampliar el equipo a **6 personas** y que el PM actúe simultáneamente como **Pr
 - La capacidad teórica sube a ~30 puntos, pero sin disponibilidad confirmada el Sprint 1 se compromete a 26 puntos.
 - Riesgo R8 (concentración de PO y SM): mitigado con impedimentos visibles, guardianes de la DoD y del flujo, y facilitación rotada de la retrospectiva.
 - No se añaden `--assignee` hasta tener los usernames; el único confirmado es `@Sasuke44lq`.
+
+---
+
+## ADR-008 — Arquitectura de la documentación y plantilla de cambios
+
+- **Fecha:** 2026-12-21
+- **Estado:** Aceptada por el PM
+
+### Contexto
+El proyecto tiene documentos canónicos en `docs/` y el agente `project-manager` es su dueño único. Sin una estructura acordada, convenciones y un registro de cambios, la documentación puede duplicarse, contradecirse o perder trazabilidad al versionarse con Git.
+
+### Decisión
+Adoptar **docs-as-code**: Markdown plano dentro de `docs/`, versionado con Git y revisado por PR, legible sin red. Definir `arquitectura-documentacion.md` como norma (principios, estructura, mapa de documentos, flujo de cambio y DoD documental), `plantillas/plantilla-cambio.md` como plantilla obligatoria con IDs `CAM-0001…`, e `historial-cambios.md` como registro de todos los cambios. Todo cambio documental actualiza los archivos afectados en el mismo turno y se vincula a un commit o PR cuando exista.
+
+### Consecuencias
+- La documentación no depende de servicios externos y puede trabajarse offline.
+- Cada cambio queda trazable (ID, fecha, tipo, ADR, archivos y commit/PR).
+- El repositorio local ya existe (commit inicial `5099f6a`, rama `main`), pero no tiene remoto: las referencias de PR siguen como *Pendiente*.
+- Si se decide usar un generador de sitio estático, hará falta un ADR nuevo que reemplace esta decisión.

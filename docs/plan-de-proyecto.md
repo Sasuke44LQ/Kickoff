@@ -67,3 +67,7 @@ El equipo tiene 6 personas (ADR-007): Jose (PM/PO+SM), Frank (Backend), Alain (F
 
 - Guion y acta de la reunión inicial: [reunion-inicial.md](reunion-inicial.md).
 - Las actas de sprint planning, daily, review y retrospectiva se guardarán en `docs/`.
+
+## Arquitectura de la documentación
+
+Normas, estructura, convenciones y DoD documental: [arquitectura-documentacion.md](arquitectura-documentacion.md). Registro de cambios: [historial-cambios.md](historial-cambios.md). Plantilla obligatoria: [plantilla-cambio.md](plantillas/plantilla-cambio.md).

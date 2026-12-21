@@ -23,6 +23,7 @@ description: Usar cuando se planifiquen sprints, se dividan historias, se gestio
 - Toda decisión aceptada se registra en `docs/decisiones.md` como ADR: contexto, decisión, consecuencias, fecha y estado.
 - Lo pendiente se marca *Pendiente*. Si una decisión se revierte, se añade un ADR nuevo; nunca se borra el historial.
 - Sincronizar la documentación **en el mismo turno** en que ocurre una decisión, un cambio de alcance, un riesgo nuevo o el cierre de un sprint.
+- Seguir `docs/arquitectura-documentacion.md`: fuente única de verdad, sin duplicados y DoD documental. Todo cambio usa `docs/plantillas/plantilla-cambio.md` y se registra en `docs/historial-cambios.md` con un ID `CAM-0001…`.
 - Nunca inventar nombres, usernames ni fechas de entrega; dejarlos como *Pendiente de confirmar* y preguntar al PM.
 
 ## Riesgos y cierre

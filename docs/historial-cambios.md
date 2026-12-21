@@ -1,0 +1,24 @@
+# Historial de cambios de la documentación
+
+Registro de cambios del proyecto bajo control de versiones. Formato obligatorio: [plantilla-cambio.md](plantillas/plantilla-cambio.md). Normas: [arquitectura-documentacion.md](arquitectura-documentacion.md).
+
+> Repositorio local inicializado en `main` con commit inicial `5099f6a`; el remoto está pendiente. CAM-0001 a CAM-0007 ya están incluidos en ese commit. Los cambios posteriores se registran aquí y se vinculan a su commit/PR cuando se versionen.
+
+| ID | Fecha | Tipo | Resumen | ADR | Archivos afectados | Estado | Commit / PR |
+|---|---|---|---|---|---|---|---|
+| CAM-0001 | 2026-12-20 | herramienta | Creación de los agentes `project-manager` y `revisor-pr` | N/A | `.opencode/agents/` | Aceptado | `5099f6a` |
+| CAM-0002 | 2026-12-20 | decisión | Problema A, stack Rust y DoD offline-first | ADR-001, ADR-002, ADR-003 | `decisiones.md`, `plan-de-proyecto.md` | Aceptado | `5099f6a` |
+| CAM-0003 | 2026-12-20 | documento | Documentación base: plan, equipo, decisiones y riesgos | N/A | `docs/` | Aceptado | `5099f6a` |
+| CAM-0004 | 2026-12-20 | herramienta | Agente dueño de la documentación y skills `gestion-proyectos` / `rust-desarrollo` | ADR-006 | `.opencode/agents/`, `.opencode/skills/`, `decisiones.md`, `plan-de-proyecto.md` | Aceptado | `5099f6a` |
+| CAM-0005 | 2026-12-20 | decisión | Equipo de 6 personas y PM como PO + SM (reemplaza ADR-005) | ADR-007 | `equipo.md`, `decisiones.md`, `plan-de-proyecto.md`, `riesgos.md` | Aceptado | `5099f6a` |
+| CAM-0006 | 2026-12-20 | decisión | Luis Miguel a Backend/Sincronización; UI en Rust con Slint | ADR-004, ADR-007 | `equipo.md`, `decisiones.md`, `plan-de-proyecto.md`, `riesgos.md` | Aceptado | `5099f6a` |
+| CAM-0007 | 2026-12-20 | reunión | Guion y acta de la reunión inicial con el equipo | N/A | `reunion-inicial.md`, `plan-de-proyecto.md` | Aceptado | `5099f6a` |
+| CAM-0008 | 2026-12-21 | documento | Arquitectura de documentación, plantilla de cambios y este historial | ADR-008 | `arquitectura-documentacion.md`, `plantillas/plantilla-cambio.md`, `historial-cambios.md` | Aceptado | Pendiente |
+| CAM-0009 | 2026-12-21 | documento | Consolidación de la documentación en la carpeta canónica `Kickoff/` y actualización del estado Git | ADR-008 | `docs/`, `.opencode/agents/`, `.opencode/skills/` | Aceptado | Pendiente |
+
+## Convención para nuevas entradas
+
+1. Copiar `plantillas/plantilla-cambio.md` con el siguiente ID correlativo.
+2. Rellenar todos los campos; marcar lo desconocido como *Pendiente*.
+3. Añadir una fila a la tabla con el mismo ID.
+4. Completar *Commit / PR* cuando el cambio se versione.
