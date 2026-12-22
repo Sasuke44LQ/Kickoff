@@ -53,7 +53,7 @@ Las plantillas para crear las issues están en [`.github/ISSUE_TEMPLATE/`](../.g
 ## Seguimiento
 
 - `main` está **protegida** (ADR-009): merge solo vía PR con tu aprobación como code owner (`@Sasuke44LQ`); una rama por issue. El repo es público desde el 2026-12-21.
-- Tablero: `Todo → En progreso → En revisión → Done`.
+- Tablero: **[GitHub Projects #2](https://github.com/users/Sasuke44LQ/projects/2)** — columnas `Todo → En progreso → En revisión → Done` (campo `Estado`), con las 8 issues del Sprint 0 y Sprint 1; compartido con el equipo con rol `WRITER` (CAM-0013).
 - Cada PR debe pasar por el subagente `revisor-pr` y pegar su informe con `gh pr comment`.
 - Solo se cierra una issue si la DoD está completamente marcada.
 - Daily de 15 min; retrospectiva al final de cada sprint; los hallazgos alimentan `riesgos.md`.

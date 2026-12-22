@@ -18,6 +18,7 @@ Registro de cambios del proyecto bajo control de versiones. Formato obligatorio:
 | CAM-0010 | 2026-12-21 | herramienta | Plantillas de issues para Sprint 0 y Sprint 1, sin publicarlas en GitHub | ADR-008 | `.github/ISSUE_TEMPLATE/`, `docs/plan-de-proyecto.md`, `docs/arquitectura-documentacion.md`, `docs/cambios/CAM-0010-tareas-sprint-0-1.md` | Aceptado | `49f1ab6` |
 | CAM-0011 | 2026-12-21 | documento | Usernames de GitHub de Frank, William y Roymar; pendientes reducidos a Alain y Luis Miguel | ADR-007 | `docs/equipo.md`, `docs/cambios/CAM-0011-usernames-github-equipo.md`, `docs/historial-cambios.md` | Aceptado | `49f1ab6` |
 | CAM-0012 | 2026-12-21 | herramienta | Repo público, CODEOWNERS y `main` protegida: merge solo vía PR aprobado por el PM | ADR-009 | `.github/CODEOWNERS`, `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/cambios/CAM-0012-repo-publico-y-proteccion-main.md` | Aceptado | `7f5ecfc` + config. GitHub |
+| CAM-0013 | 2026-12-22 | herramienta | Tablero GitHub Projects con flujo `Todo → En progreso → En revisión → Done`, 8 issues en `Todo` y equipo como colaborador `WRITER` | N/A | `docs/plan-de-proyecto.md`, `docs/cambios/CAM-0013-tablero-github-projects.md`, `docs/historial-cambios.md` | Aceptado | Pendiente |
 
 ## Convención para nuevas entradas
 
