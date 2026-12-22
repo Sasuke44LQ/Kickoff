@@ -5,7 +5,7 @@
 - **Autor:** `project-manager`
 - **Estado:** Aceptado
 - **ADR relacionado:** ADR-008
-- **Issue / PR / commit:** Pendiente
+- **Issue / PR / commit:** `49f1ab6`
 - **Archivos afectados:** `.github/ISSUE_TEMPLATE/`, `docs/plan-de-proyecto.md`, `docs/arquitectura-documentacion.md`, `docs/historial-cambios.md`
 
 ## Motivación
@@ -41,4 +41,4 @@ Se añaden ocho plantillas de issue listas para usar en GitHub: dos tareas del S
 
 | Versión | Fecha | Qué cambió | Commit / PR |
 |---|---|---|---|
-| 1 | 2026-12-21 | Creación de plantillas de issues para Sprint 0 y Sprint 1 | Pendiente |
+| 1 | 2026-12-21 | Creación de plantillas de issues para Sprint 0 y Sprint 1 | `49f1ab6` |

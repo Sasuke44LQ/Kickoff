@@ -5,7 +5,7 @@
 - **Autor:** `project-manager` (a solicitud del PM)
 - **Estado:** Aceptado
 - **ADR relacionado:** ADR-007
-- **Issue / PR / commit:** Pendiente
+- **Issue / PR / commit:** `49f1ab6`
 - **Archivos afectados:** `docs/equipo.md`, `docs/historial-cambios.md`
 
 ## Motivación
@@ -42,4 +42,4 @@ El PM confirmó los usernames de GitHub de Frank, William y Roymar. Sin ellos no
 
 | Versión | Fecha | Qué cambió | Commit / PR |
 |---|---|---|---|
-| 1 | 2026-12-21 | Usernames de Frank, William y Roymar; RACI con nombre real; pendientes reducidos a Alain y Luis Miguel | Pendiente |
+| 1 | 2026-12-21 | Usernames de Frank, William y Roymar; RACI con nombre real; pendientes reducidos a Alain y Luis Miguel | `49f1ab6` |

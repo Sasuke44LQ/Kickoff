@@ -13,10 +13,10 @@ Registro de cambios del proyecto bajo control de versiones. Formato obligatorio:
 | CAM-0005 | 2026-12-20 | decisión | Equipo de 6 personas y PM como PO + SM (reemplaza ADR-005) | ADR-007 | `equipo.md`, `decisiones.md`, `plan-de-proyecto.md`, `riesgos.md` | Aceptado | `5099f6a` |
 | CAM-0006 | 2026-12-20 | decisión | Luis Miguel a Backend/Sincronización; UI en Rust con Slint | ADR-004, ADR-007 | `equipo.md`, `decisiones.md`, `plan-de-proyecto.md`, `riesgos.md` | Aceptado | `5099f6a` |
 | CAM-0007 | 2026-12-20 | reunión | Guion y acta de la reunión inicial con el equipo | N/A | `reunion-inicial.md`, `plan-de-proyecto.md` | Aceptado | `5099f6a` |
-| CAM-0008 | 2026-12-21 | documento | Arquitectura de documentación, plantilla de cambios y este historial | ADR-008 | `arquitectura-documentacion.md`, `plantillas/plantilla-cambio.md`, `historial-cambios.md` | Aceptado | Pendiente |
-| CAM-0009 | 2026-12-21 | documento | Consolidación de la documentación en la carpeta canónica `Kickoff/` y actualización del estado Git | ADR-008 | `docs/`, `.opencode/agents/`, `.opencode/skills/` | Aceptado | Pendiente |
-| CAM-0010 | 2026-12-21 | herramienta | Plantillas de issues para Sprint 0 y Sprint 1, sin publicarlas en GitHub | ADR-008 | `.github/ISSUE_TEMPLATE/`, `docs/plan-de-proyecto.md`, `docs/arquitectura-documentacion.md`, `docs/cambios/CAM-0010-tareas-sprint-0-1.md` | Aceptado | Pendiente |
-| CAM-0011 | 2026-12-21 | documento | Usernames de GitHub de Frank, William y Roymar; pendientes reducidos a Alain y Luis Miguel | ADR-007 | `docs/equipo.md`, `docs/cambios/CAM-0011-usernames-github-equipo.md`, `docs/historial-cambios.md` | Aceptado | Pendiente |
+| CAM-0008 | 2026-12-21 | documento | Arquitectura de documentación, plantilla de cambios y este historial | ADR-008 | `arquitectura-documentacion.md`, `plantillas/plantilla-cambio.md`, `historial-cambios.md` | Aceptado | `f66e437` |
+| CAM-0009 | 2026-12-21 | documento | Consolidación de la documentación en la carpeta canónica `Kickoff/` y actualización del estado Git | ADR-008 | `docs/`, `.opencode/agents/`, `.opencode/skills/` | Aceptado | `5099f6a` |
+| CAM-0010 | 2026-12-21 | herramienta | Plantillas de issues para Sprint 0 y Sprint 1, sin publicarlas en GitHub | ADR-008 | `.github/ISSUE_TEMPLATE/`, `docs/plan-de-proyecto.md`, `docs/arquitectura-documentacion.md`, `docs/cambios/CAM-0010-tareas-sprint-0-1.md` | Aceptado | `49f1ab6` |
+| CAM-0011 | 2026-12-21 | documento | Usernames de GitHub de Frank, William y Roymar; pendientes reducidos a Alain y Luis Miguel | ADR-007 | `docs/equipo.md`, `docs/cambios/CAM-0011-usernames-github-equipo.md`, `docs/historial-cambios.md` | Aceptado | `49f1ab6` |
 
 ## Convención para nuevas entradas
 
