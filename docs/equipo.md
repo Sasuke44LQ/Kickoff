@@ -5,10 +5,10 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 | # | Nombre | GitHub username | Puesto | Fortalezas / experiencia | Disponibilidad |
 |---|---|---|---|---|---|
 | 1 | Jose Roberto Rosell Cabrera | `@Sasuke44lq` | PM / Product Owner + Scrum Master | Rust backend y Frontend | Pendiente de confirmar |
-| 2 | Frank Alejandro Torres Perez | Pendiente de confirmar | Backend / Sincronización | Pendiente de confirmar | Pendiente de confirmar |
+| 2 | Frank Alejandro Torres Perez | `@Frank-Dev-Uci` | Backend / Sincronización | Pendiente de confirmar | Pendiente de confirmar |
 | 3 | Alain Daniel Beltran Sanchez | Pendiente de confirmar | Frontend / UI (Slint) | Pendiente de confirmar | Pendiente de confirmar |
-| 4 | William Rafael Melian Quintana | Pendiente de confirmar | QA / Pruebas | Rust backend e implementación | Pendiente de confirmar |
-| 5 | Roymar Ramondys Silvera | Pendiente de confirmar | DevOps / GitHub | Pendiente de confirmar | Pendiente de confirmar |
+| 4 | William Rafael Melian Quintana | `@Williammelian` | QA / Pruebas | Rust backend e implementación | Pendiente de confirmar |
+| 5 | Roymar Ramondys Silvera | `@roymarxd06-art` | DevOps / GitHub | Pendiente de confirmar | Pendiente de confirmar |
 | 6 | Luis Miguel Herrera Pena | Pendiente de confirmar | Backend / Sincronización (apoyo a Frank) | Pendiente de confirmar | Pendiente de confirmar |
 
 > Asignación de Luis Miguel decidida el 2026-12-20: se incorpora a Backend/Sincronización para reforzar la cola outbox y la sincronización (H3, riesgos R2 y R3). Es provisional hasta confirmar su experiencia y disponibilidad. No se inventan usernames.
@@ -17,7 +17,7 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 
 **R** = ejecuta · **A** = responde/aprueba · **C** = consulta · **I** = informado
 
-| Actividad | PM (PO+SM) | Frank (Backend) | Alain (Frontend) | William (QA) | Roymar (DevOps) | Luis Miguel (Backend apoyo) |
+| Actividad | Jose (PO+SM) | Frank (Backend) | Alain (Frontend) | William (QA) | Roymar (DevOps) | Luis Miguel (Backend apoyo) |
 |---|---|---|---|---|---|---|
 | Priorizar backlog | **A/R** | C | C | C | C | I |
 | Facilitar eventos y retirar impedimentos | **A/R** | I | I | C | C | I |
@@ -31,7 +31,7 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 
 ## Pendiente de confirmar
 
-- GitHub usernames de Frank, Alain, William, Roymar y Luis Miguel (necesarios para `--assignee`).
+- GitHub usernames de Alain y Luis Miguel (necesarios para `--assignee`).
 - Disponibilidad real de los 6 (define la capacidad del Sprint 1).
 - Experiencia concreta de Frank, Alain, Roymar y Luis Miguel.
 - Quién facilita la retrospectiva en cada sprint (se propone rotar entre QA y DevOps).

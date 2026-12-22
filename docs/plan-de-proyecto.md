@@ -31,6 +31,8 @@ Permitir que pequeños comercios de la comunidad registren ventas e inventario *
 | Inicializar repositorio y CI | `main` + rama por issue, `cargo fmt/clippy/test` | DevOps |
 | Crear labels, milestones y plantilla de PR | Incluir checklist offline en la plantilla | DevOps + QA |
 
+Las plantillas para crear las issues están en [`.github/ISSUE_TEMPLATE/`](../.github/ISSUE_TEMPLATE/). H1 consolida la inicialización de repositorio y CI prevista en Sprint 0 con la historia H1 de Sprint 1 para evitar duplicados. Estas son plantillas locales; todavía no se han creado issues en GitHub. Assignees y fechas de milestones quedan pendientes de confirmar.
+
 ## Sprint 1 — Registrar venta sin internet (2 semanas)
 
 **Sprint Goal:** *Registrar una venta sin internet y conservarla localmente hasta poder sincronizar.*
