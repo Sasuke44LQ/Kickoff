@@ -1,0 +1,3 @@
+# ADR-009 — Todo cambio en cualquier rama requiere aprobación del PM.
+# Sin una revisión de un code owner, el merge en `main` queda bloqueado.
+*       @Sasuke44LQ
