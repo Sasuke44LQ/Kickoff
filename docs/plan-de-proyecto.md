@@ -52,6 +52,7 @@ Las plantillas para crear las issues están en [`.github/ISSUE_TEMPLATE/`](../.g
 
 ## Seguimiento
 
+- `main` está **protegida** (ADR-009): merge solo vía PR con tu aprobación como code owner (`@Sasuke44LQ`); una rama por issue. El repo es público desde el 2026-12-21.
 - Tablero: `Todo → En progreso → En revisión → Done`.
 - Cada PR debe pasar por el subagente `revisor-pr` y pegar su informe con `gh pr comment`.
 - Solo se cierra una issue si la DoD está completamente marcada.

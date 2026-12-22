@@ -157,3 +157,29 @@ Adoptar **docs-as-code**: Markdown plano dentro de `docs/`, versionado con Git y
 - Cada cambio queda trazable (ID, fecha, tipo, ADR, archivos y commit/PR).
 - El repositorio local ya existe (commit inicial `5099f6a`, rama `main`), pero no tiene remoto: las referencias de PR siguen como *Pendiente*.
 - Si se decide usar un generador de sitio estático, hará falta un ADR nuevo que reemplace esta decisión.
+- *(Corrección 2026-12-21: la frase original decía que el repositorio no tenía remoto. Ya lo tiene — `github.com/Sasuke44LQ/Kickoff` — y `main` está protegida según ADR-009; las referencias de PR pendientes de este ADR quedan resueltas.)*
+
+---
+
+## ADR-009 — Cambios en `main` solo vía PR aprobados por el PM
+
+- **Fecha:** 2026-12-21
+- **Estado:** Aceptada por el PM
+
+### Contexto
+El equipo trabajará sobre `main` con la convención "una rama por issue", pero hasta ahora no había ninguna restricción técnica: cualquiera con acceso podría pushear directamente. La protección de ramas de GitHub **no está disponible en repos privados con plan Free** (HTTP 403: *"Upgrade to GitHub Pro or make this repository public"*). El PM eligió hacer el repositorio **público** para habilitarla sin coste, y prefirió que la regla no se aplique a él: como GitHub prohíbe auto-aprobarse un PR, aplicarla también al PM le dejaría bloqueado en sus propios cambios.
+
+### Decisión
+- Repositorio **público** y `main` **protegida** mediante branch protection:
+  - Merge solo vía pull request con **1 aprobación mínima**.
+  - `require_code_owner_reviews` activado con `.github/CODEOWNERS` (`* @Sasuke44LQ`): **solo el PM cuenta como aprobador**.
+  - `dismiss_stale_reviews`: una aprobación caduca si el autor añade commits nuevos.
+  - `enforce_admins` desactivado: el PM conserva bypass para sus propios PRs.
+  - Sin force push ni borrado de `main`.
+  - `required_status_checks` vacío hasta que H1 (issue #3) cree el CI; se añadirá después.
+
+### Consecuencias
+- Nadie puede cambiar `main` sin la aprobación del PM; el PM integra según su criterio.
+- El código del proyecto queda visible públicamente. Si se vuelve a poner privado, la protección se desactiva (habría que pagar GitHub Pro para conservarla).
+- El flujo del equipo es ahora: rama por issue → PR → revisión `revisor-pr` → aprobación del PM → merge.
+- Pendiente: añadir los status checks de CI a la protección cuando exista (H1).
