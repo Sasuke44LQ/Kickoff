@@ -5,7 +5,7 @@
 - **Autor:** `project-manager`
 - **Estado:** Aceptado
 - **ADR relacionado:** N/A (ejecuta el flujo previsto en `plan-de-proyecto.md` → *Seguimiento* y los criterios de la issue #1)
-- **Issue / PR / commit:** Issue #1 (Sprint 0 — preparar seguimiento); commit del enlace en `plan-de-proyecto.md`: Pendiente
+- **Issue / PR / commit:** Issue #1 (Sprint 0 — preparar seguimiento); commit del enlace en `plan-de-proyecto.md`: `6a6bb3a`
 - **Archivos afectados:** `docs/plan-de-proyecto.md`, `docs/historial-cambios.md`, `docs/cambios/CAM-0013-tablero-github-projects.md`
 
 ## Motivación
@@ -44,4 +44,4 @@ La issue #1 exige un tablero con el flujo `Todo → En progreso → En revisión
 
 | Versión | Fecha | Qué cambió | Commit / PR |
 |---|---|---|---|
-| 1 | 2026-12-22 | Creación del tablero, campo `Estado`, 8 issues en `Todo` y colaboradores del proyecto | Pendiente |
+| 1 | 2026-12-22 | Creación del tablero, campo `Estado`, 8 issues en `Todo` y colaboradores del proyecto | `6a6bb3a` |
