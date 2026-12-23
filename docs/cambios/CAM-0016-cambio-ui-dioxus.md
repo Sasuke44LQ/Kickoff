@@ -5,7 +5,7 @@
 - **Autor:** project-manager (decisión del PM)
 - **Estado:** Aceptado
 - **ADR relacionado:** ADR-010 (reemplaza ADR-004)
-- **Issue / PR / commit:** Issue #2 (Validar UI sin conexión) — commit *Pendiente*
+- **Issue / PR / commit:** Issue #2 · PR #11 — mergeada en `main` (`726ccf4`, 2026-12-23)
 - **Archivos afectados:** `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/riesgos.md`, `docs/equipo.md`, `docs/historial-cambios.md`, `docs/reunion-inicial.md`, `src/main.rs`, `Cargo.toml`, `Cargo.lock`, `.github/ISSUE_TEMPLATE/h4-ui-dioxus.md`, `.github/ISSUE_TEMPLATE/s0-validar-dioxus.md` (antes `*-slint.md`), `.opencode/agents/project-manager.md`, `.opencode/skills/rust-desarrollo/SKILL.md`
 
 ## Motivación
