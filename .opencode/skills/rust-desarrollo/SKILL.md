@@ -31,5 +31,6 @@ Aplica estas guías cuando el trabajo toque código Rust del sistema de ventas e
 
 ## UI decidida
 
-- El framework de UI es **Slint** (ADR-004). No cambiarlo sin un ADR nuevo; iced queda como respaldo.
+- El framework de UI es **Dioxus 0.7** (ADR-010). No cambiarlo sin un ADR nuevo; Slint/iced quedan como respaldo (ADR-004, reemplazado).
+- Requisitos de entorno: Linux necesita `libxdo` (build) y `webkit2gtk-4.1` + `gtk3` (runtime); Windows usa WebView2 integrado (riesgo R9).
 - Validar en el Sprint 0 que compila y arranca en el entorno objetivo sin depender de la red.

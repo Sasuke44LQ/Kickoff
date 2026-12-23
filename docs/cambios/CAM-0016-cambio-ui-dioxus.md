@@ -6,7 +6,7 @@
 - **Estado:** Aceptado
 - **ADR relacionado:** ADR-010 (reemplaza ADR-004)
 - **Issue / PR / commit:** Issue #2 (Validar UI sin conexión) — commit *Pendiente*
-- **Archivos afectados:** `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/riesgos.md`, `docs/equipo.md`, `docs/historial-cambios.md`, `src/main.rs`, `Cargo.toml`, `Cargo.lock`, `.gitignore`
+- **Archivos afectados:** `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/riesgos.md`, `docs/equipo.md`, `docs/historial-cambios.md`, `src/main.rs`, `Cargo.toml`, `Cargo.lock`
 
 ## Motivación
 
@@ -18,7 +18,7 @@ Tras validar que Slint compila, abre ventana y funciona sin red (prueba con `uns
 - `plan-de-proyecto.md`: UI → Dioxus 0.7 en stack, épica E5, tarea de Sprint 0, H4 y rol de Alain; nuevo requisito de despliegue (WebView2 en Windows, WebKitGTK en Linux).
 - `riesgos.md`: R4 renovado (validación de Dioxus en curso) y **R9 nuevo** (dependencia de WebView del sistema).
 - `equipo.md`: rol de Alain → Frontend / UI (Dioxus).
-- `src/main.rs`: la interfaz Dioxus pasa a ser el **código base del proyecto** (decisión del PM 2026-12-23): modelo de 4 pantallas (Dashboard, Registrar venta, Inventario, Sincronización) con indicador offline persistente. La carpeta `prototipo-ui/` se elimina; `Cargo.toml`/`Cargo.lock` raíz incorporan `dioxus 0.7.10` (desktop).
+- `src/main.rs`: la interfaz Dioxus pasa a ser el **código base del proyecto** (decisión del PM 2026-12-23): modelo de 4 pantallas (Dashboard, Registrar venta, Inventario, Sincronización) con indicador offline persistente. La carpeta `prototipo-ui/` se elimina del disco (**nunca fue versionada**); `Cargo.toml`/`Cargo.lock` raíz incorporan `dioxus 0.7.10` (desktop).
 
 ## Impacto
 

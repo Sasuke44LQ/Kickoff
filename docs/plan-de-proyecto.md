@@ -7,7 +7,7 @@ Permitir que pequeños comercios de la comunidad registren ventas e inventario *
 - Problema y alcance: [ADR-001](decisiones.md#adr-001--problema-de-la-comunidad-ventas-e-inventario-offline)
 - Stack: Rust ([ADR-002](decisiones.md#adr-002--stack-principal-rust))
 - UI: Dioxus 0.7 ([ADR-010](decisiones.md#adr-010--framework-de-ui-slint--dioxus)) — Slint/iced como respaldo ([ADR-004](decisiones.md#adr-004--framework-de-ui-en-rust-slint), reemplazado)
-- Despliegue: **Windows** con WebView2 (preinstalado en Win10/11) y **Linux** con WebKitGTK (instalar) — requisito de ADR-010
+- Despliegue: **Windows** con WebView2 (preinstalado en Win10/11); **Linux** con `webkit2gtk-4.1` + `gtk3` (runtime) y `libxdo` para compilar (Arch: AUR `libxdo3` + symlink `libxdo.so`; sin él el binario no enlaza) — requisitos de ADR-010
 - Definition of Done: [ADR-003](decisiones.md#adr-003--definition-of-done-offline-first)
 - Equipo y RACI: [equipo.md](equipo.md)
 - Riesgos: [riesgos.md](riesgos.md)
@@ -43,7 +43,7 @@ Las plantillas para crear las issues están en [`.github/ISSUE_TEMPLATE/`](../.g
 | H1 | Inicializar repo y CI | `main` + rama por issue; CI con `cargo build/test`; plantilla PR con checklist offline | 3 | — | P0 | DevOps |
 | H2 | Modelo de datos local | Esquema clientes/productos/ventas + migraciones con SQLite; arranca sin red; tests de persistencia | 5 | — | P0 | Frank (Backend) |
 | H3 | Registrar venta en cola offline | Venta sin red; queda en outbox; UUID estable; idempotente | 8 | H2 | P1 | Frank + Luis Miguel (Backend) |
-| H4 | Pantalla de registro de venta | Formulario en Dioxus (rsx!); indicador "pendiente de sincronizar"; accesible sin red | 5 | H2, H3 | P1 | Alain (Frontend) |
+| H4 | Pantalla de registro de venta | Formulario en Dioxus (rsx!); indicador "pendiente de sincronizar"; accesible sin red | 5 (provisional — ADR-010) | H2, H3 | P1 | Alain (Frontend) |
 | H5 | Arranque y persistencia sin red | Prueba con red cortada + reinicio; sin pérdida de datos | 3 | H2 | P1 | William (QA) |
 | H6 | DoD y checklist de PR | Documento en `docs/` aprobado; checklist vigente en PRs | 2 | — | P0 | William + Roymar |
 

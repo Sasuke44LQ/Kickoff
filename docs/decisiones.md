@@ -201,10 +201,10 @@ ADR-004 eligió Slint y el prototipo del Sprint 0 lo validó (compila, abre vent
 - **Respaldo:** Slint/iced (los dos sin dependencias de sistema) si la validación de Dioxus falla.
 
 ### Decisión
-Adoptar **Dioxus 0.7.10** (`dioxus-desktop` + WRY) como framework de UI. Requisitos de despliegue: **Windows** → WebView2 (preinstalado en Win10/11); **Linux** → WebKitGTK (instalar en cada equipo). Cualquier cambio posterior de framework requiere un ADR nuevo. Slint quedan iced como respaldo documentado si la validación offline falla.
+Adoptar **Dioxus 0.7.10** (`dioxus-desktop` + WRY) como framework de UI. Requisitos de despliegue: **Windows** → WebView2 (preinstalado en Win10/11); **Linux** → WebKitGTK (instalar en cada equipo). Cualquier cambio posterior de framework requiere un ADR nuevo. Slint/iced quedan como respaldo documentado si la validación de Dioxus falla.
 
 ### Consecuencias
 - Se rehace el prototipo de validación del Sprint 0 en Dioxus con la misma prueba offline (`unshare -n`).
 - H4 se estimó en 5 puntos con Slint: revisar la estimación si la curva de `rsx!` la alarga.
-- Nuevo requisito de despliegue en Linux (WebKitGTK): documentarlo en el checklist de instalación.
+- Nuevos requisitos de despliegue documentados en `plan-de-proyecto.md` (sección Despliegue): Linux → WebKitGTK (runtime) y `libxdo` (build); Windows → WebView2.
 - Se actualizan plan-de-proyecto (E5, H4, Sprint 0), riesgos (R4 renovado, R9 nuevo) y equipo.

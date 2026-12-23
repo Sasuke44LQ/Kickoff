@@ -1,5 +1,7 @@
 # Reunión inicial del equipo — Kickoff
 
+> **Nota de actualización (2026-12-23):** el acta conserva lo dicho en la reunión. Desde entonces, la UI cambió de Slint a **Dioxus** (**ADR-010**, que reemplaza a ADR-004) y la validación del Sprint 0 se ejecutó con Dioxus (issue #2). Referencias vigentes: `decisiones.md`, `plan-de-proyecto.md`.
+
 - **Fecha:** 2026-12-20
 - **Hora:** Pendiente de confirmar
 - **Duración propuesta:** 75 minutos (ajustable)
