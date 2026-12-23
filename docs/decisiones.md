@@ -41,7 +41,7 @@ Usar **Rust** como stack principal del proyecto.
 ### Consecuencias
 - Aprovecha conocimiento existente y reduce la curva del PM.
 - La capa de datos local se propone con SQLite (`rusqlite`) y una tabla *outbox* para la cola de operaciones; queda sujeta a validación en el Sprint 0.
-- La elección del framework de UI en Rust queda **pendiente** (ver ADR-004).
+- La elección del framework de UI en Rust quedó **pendiente** en su momento (ver ADR-004); hoy está resuelta en **ADR-010 (Dioxus)**.
 
 ---
 
@@ -66,7 +66,7 @@ Toda historia debe cumplir, antes de cerrarse: criterios de aceptación verifica
 ## ADR-004 — Framework de UI en Rust: Slint
 
 - **Fecha:** 2026-12-20
-- **Estado:** Aceptada por el PM
+- **Estado:** Reemplazada por ADR-010 (2026-12-23). Se conserva para no borrar el historial.
 
 ### Contexto
 Rust permite varias aproximaciones de interfaz; la decisión afecta a la portabilidad, a las pruebas offline y a la curva de aprendizaje del equipo. El PM pidió cerrar esta decisión en este turno.
@@ -117,7 +117,7 @@ Crear dos skills en `.opencode/skills/`: `gestion-proyectos` (Scrum, ADRs, docum
 
 ### Consecuencias
 - El prompt del agente queda más corto y las guías se actualizan en un solo lugar.
-- Las skills no imponen decisiones técnicas nuevas: ADR-004 (UI en Rust) sigue pendiente del Sprint 0.
+- Las skills no imponen decisiones técnicas nuevas: ADR-004 (UI en Rust) quedó pendiente del Sprint 0; hoy la UI se rige por **ADR-010 (Dioxus)**.
 - Cualquier cambio de fondo en las skills debe reflejarse en `docs/plan-de-proyecto.md` si afecta a la forma de trabajar del equipo.
 
 ---
@@ -183,3 +183,28 @@ El equipo trabajará sobre `main` con la convención "una rama por issue", pero 
 - El código del proyecto queda visible públicamente. Si se vuelve a poner privado, la protección se desactiva (habría que pagar GitHub Pro para conservarla).
 - El flujo del equipo es ahora: rama por issue → PR → revisión `revisor-pr` → aprobación del PM → merge.
 - Pendiente: añadir los status checks de CI a la protección cuando exista (H1).
+
+---
+
+## ADR-010 — Framework de UI: Slint → Dioxus
+
+- **Fecha:** 2026-12-23
+- **Estado:** Aceptada por el PM
+- **Reemplaza:** ADR-004
+
+### Contexto
+ADR-004 eligió Slint y el prototipo del Sprint 0 lo validó (compila, abre ventana y funciona sin red con `unshare -n`). El PM pidió conocer cómo trabaja Slint y expresó preferencia por **Dioxus**. Con datos verificados en crates.io (2026-12-23): Dioxus **0.7.10** estable, renderer de escritorio basado en **WebView** (WRY); el renderer nativo (Blitz) sigue en 0.8-alpha. El PM decidió **cambiar ya** (el cambio más barato es antes de H4) y confirmó que la app debe correr en **Windows y Linux**.
+
+### Opciones evaluadas
+- **Mantener Slint (ADR-004):** binario autocontenido sin dependencias de sistema, ya validado; lenguaje propio (.slint) que todo el equipo tendría que aprender.
+- **Cambiar a Dioxus:** modelo `rsx!` estilo React, familiar si hay experiencia web; CSS para estilos; ecosistema mayor y comunidad más grande. Contras: dependencia de WebView del sistema (WebView2 en Windows — integrado en Win10/11; WebKitGTK en Linux — requiere instalación) y renderer nativo aún inestable (0.8-alpha).
+- **Respaldo:** Slint/iced (los dos sin dependencias de sistema) si la validación de Dioxus falla.
+
+### Decisión
+Adoptar **Dioxus 0.7.10** (`dioxus-desktop` + WRY) como framework de UI. Requisitos de despliegue: **Windows** → WebView2 (preinstalado en Win10/11); **Linux** → WebKitGTK (instalar en cada equipo). Cualquier cambio posterior de framework requiere un ADR nuevo. Slint/iced quedan como respaldo documentado si la validación de Dioxus falla.
+
+### Consecuencias
+- Se rehace el prototipo de validación del Sprint 0 en Dioxus con la misma prueba offline (`unshare -n`).
+- H4 se estimó en 5 puntos con Slint: revisar la estimación si la curva de `rsx!` la alarga.
+- Nuevos requisitos de despliegue documentados en `plan-de-proyecto.md` (sección Despliegue): Linux → WebKitGTK (runtime) y `libxdo` (build); Windows → WebView2.
+- Se actualizan plan-de-proyecto (E5, H4, Sprint 0), riesgos (R4 renovado, R9 nuevo) y equipo.

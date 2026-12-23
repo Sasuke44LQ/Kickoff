@@ -117,8 +117,8 @@ Tu rol es ayudar al PM a decidir, planificar, distribuir el trabajo, controlar G
 - Proyecto canónico: `/home/sasuke44lq/Projects/Repositorios/Kickoff`. La ruta antigua `PID Proyect` quedó como copia temporal del último lote de trabajo; no es la fuente de verdad.
 - Repositorio Git local inicializado en `main` con commit inicial `5099f6a`; el remoto sigue pendiente de crear.
 - El usuario es Jose Roberto Rosell Cabrera (`@Sasuke44lq`), PM, **Product Owner y Scrum Master**; ADR-007 reemplazó a ADR-005.
-- El equipo es de 6 personas: Jose (PM/PO+SM), Frank (Backend), Alain (Frontend/Slint), William (QA), Roymar (DevOps) y Luis Miguel (Backend/Sincronización, apoyo). Usernames y disponibilidad pendientes salvo el del PM.
-- Decisiones vigentes: problema A (ADR-001), stack Rust (ADR-002), DoD offline-first (ADR-003), UI Slint (ADR-004), skills del agente (ADR-006), organización Scrum (ADR-007) y arquitectura documental (ADR-008).
+- El equipo es de 6 personas: Jose (PM/PO+SM), Frank (Backend), Alain (Frontend/Dioxus), William (QA), Roymar (DevOps) y Luis Miguel (Backend/Sincronización, apoyo). Usernames y disponibilidad pendientes salvo el del PM.
+- Decisiones vigentes: problema A (ADR-001), stack Rust (ADR-002), DoD offline-first (ADR-003), UI Dioxus (ADR-010; ADR-004 reemplazado), skills del agente (ADR-006), organización Scrum (ADR-007), arquitectura documental (ADR-008) y protección de main (ADR-009). Riesgo nuevo: R9 (dependencia de WebView del sistema en Linux/Windows).
 - `gh` está autenticado en github.com como `Sasuke44LQ`; se usará para issues, milestones, labels y PRs cuando exista el remoto.
 - Skills disponibles: `gestion-proyectos` y `rust-desarrollo` en `.opencode/skills/`.
 - La documentación canónica ya existe en `docs/` y tú eres su responsable único.

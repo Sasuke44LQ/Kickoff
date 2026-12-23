@@ -6,7 +6,8 @@ Permitir que pequeños comercios de la comunidad registren ventas e inventario *
 
 - Problema y alcance: [ADR-001](decisiones.md#adr-001--problema-de-la-comunidad-ventas-e-inventario-offline)
 - Stack: Rust ([ADR-002](decisiones.md#adr-002--stack-principal-rust))
-- UI: Slint ([ADR-004](decisiones.md#adr-004--framework-de-ui-en-rust-slint))
+- UI: Dioxus 0.7 ([ADR-010](decisiones.md#adr-010--framework-de-ui-slint--dioxus)) — Slint/iced como respaldo ([ADR-004](decisiones.md#adr-004--framework-de-ui-en-rust-slint), reemplazado)
+- Despliegue: **Windows** con WebView2 (preinstalado en Win10/11); **Linux** con `webkit2gtk-4.1` + `gtk3` (runtime) y `libxdo` para compilar (Arch: AUR `libxdo3` + symlink `libxdo.so`; sin él el binario no enlaza) — requisitos de ADR-010
 - Definition of Done: [ADR-003](decisiones.md#adr-003--definition-of-done-offline-first)
 - Equipo y RACI: [equipo.md](equipo.md)
 - Riesgos: [riesgos.md](riesgos.md)
@@ -19,7 +20,7 @@ Permitir que pequeños comercios de la comunidad registren ventas e inventario *
 | E2 | Registro de ventas | Crear ventas sin conectividad y encolarlas |
 | E3 | Inventario | Productos, stock y movimientos |
 | E4 | Sincronización | Cola/outbox, reanudación, idempotencia y conflictos |
-| E5 | Interfaz de usuario | Pantallas Slint, estados online/offline, usabilidad |
+| E5 | Interfaz de usuario | Pantallas Dioxus (rsx!), estados online/offline, usabilidad |
 | E6 | Calidad y entrega | CI, plantillas de PR, DoD, tablero y métricas |
 
 ## Sprint 0 — Fundamentos y validación (1 semana)
@@ -27,7 +28,7 @@ Permitir que pequeños comercios de la comunidad registren ventas e inventario *
 | Tarea | Propósito | Responsable sugerido |
 |---|---|---|
 | Confirmar problema y stack | Cerrar ADR-001 y ADR-002 | PM (PO) |
-| Validar Slint en el entorno objetivo | Comprobar build y arranque sin red; ADR-004 ya decidido, iced como respaldo | Alain + Frank |
+| Validar Dioxus en el entorno objetivo | Comprobar build y arranque sin red (ADR-010); Slint/iced como respaldo | Alain + Frank |
 | Inicializar repositorio y CI | `main` + rama por issue, `cargo fmt/clippy/test` | DevOps |
 | Crear labels, milestones y plantilla de PR | Incluir checklist offline en la plantilla | DevOps + QA |
 
@@ -42,7 +43,7 @@ Las plantillas para crear las issues están en [`.github/ISSUE_TEMPLATE/`](../.g
 | H1 | Inicializar repo y CI | `main` + rama por issue; CI con `cargo build/test`; plantilla PR con checklist offline | 3 | — | P0 | DevOps |
 | H2 | Modelo de datos local | Esquema clientes/productos/ventas + migraciones con SQLite; arranca sin red; tests de persistencia | 5 | — | P0 | Frank (Backend) |
 | H3 | Registrar venta en cola offline | Venta sin red; queda en outbox; UUID estable; idempotente | 8 | H2 | P1 | Frank + Luis Miguel (Backend) |
-| H4 | Pantalla de registro de venta | Formulario en Slint; indicador "pendiente de sincronizar"; accesible sin red | 5 | H2, H3 | P1 | Alain (Frontend) |
+| H4 | Pantalla de registro de venta | Formulario en Dioxus (rsx!); indicador "pendiente de sincronizar"; accesible sin red | 5 (provisional — ADR-010) | H2, H3 | P1 | Alain (Frontend) |
 | H5 | Arranque y persistencia sin red | Prueba con red cortada + reinicio; sin pérdida de datos | 3 | H2 | P1 | William (QA) |
 | H6 | DoD y checklist de PR | Documento en `docs/` aprobado; checklist vigente en PRs | 2 | — | P0 | William + Roymar |
 
@@ -64,7 +65,7 @@ El agente `project-manager` carga dos skills de `.opencode/skills/` cuando corre
 
 ## Equipo
 
-El equipo tiene 6 personas (ADR-007): Jose (PM/PO+SM), Frank (Backend), Alain (Frontend/Slint), William (QA), Roymar (DevOps) y Luis Miguel (Backend/Sincronización, apoyo). Nombres, usernames y RACI en [equipo.md](equipo.md).
+El equipo tiene 6 personas (ADR-007): Jose (PM/PO+SM), Frank (Backend), Alain (Frontend/Dioxus), William (QA), Roymar (DevOps) y Luis Miguel (Backend/Sincronización, apoyo). Nombres, usernames y RACI en [equipo.md](equipo.md).
 
 ## Reuniones
 

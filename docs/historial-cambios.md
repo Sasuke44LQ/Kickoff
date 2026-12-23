@@ -19,6 +19,9 @@ Registro de cambios del proyecto bajo control de versiones. Formato obligatorio:
 | CAM-0011 | 2026-12-21 | documento | Usernames de GitHub de Frank, William y Roymar; pendientes reducidos a Alain y Luis Miguel | ADR-007 | `docs/equipo.md`, `docs/cambios/CAM-0011-usernames-github-equipo.md`, `docs/historial-cambios.md` | Aceptado | `49f1ab6` |
 | CAM-0012 | 2026-12-21 | herramienta | Repo público, CODEOWNERS y `main` protegida: merge solo vía PR aprobado por el PM | ADR-009 | `.github/CODEOWNERS`, `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/cambios/CAM-0012-repo-publico-y-proteccion-main.md` | Aceptado | `7f5ecfc` + config. GitHub |
 | CAM-0013 | 2026-12-22 | herramienta | Tablero GitHub Projects con flujo `Todo → En progreso → En revisión → Done`, 8 issues en `Todo` y equipo como colaborador `WRITER` | N/A | `docs/plan-de-proyecto.md`, `docs/cambios/CAM-0013-tablero-github-projects.md`, `docs/historial-cambios.md` | Aceptado | `6a6bb3a` |
+| CAM-0014 | — | — | *Reservada: correcciones de Roymar a la PR #9 (CI y flujo Git)* | — | — | Pendiente | — |
+| CAM-0015 | — | — | *Reservada: correcciones de Roymar a la PR #10 (flujo de seguimiento)* | — | — | Pendiente | — |
+| CAM-0016 | 2026-12-23 | decisión | Cambio de framework de UI: Slint → Dioxus, con requisitos de despliegue Windows/Linux | ADR-010 | `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/riesgos.md`, `docs/equipo.md`, `docs/cambios/CAM-0016-cambio-ui-dioxus.md`, `src/main.rs`, `Cargo.toml`, `Cargo.lock` | Aceptado | `e6952ff` + `1f7b41d` + PR #11 |
 
 ## Convención para nuevas entradas
 

@@ -6,7 +6,7 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 |---|---|---|---|---|---|
 | 1 | Jose Roberto Rosell Cabrera | `@Sasuke44lq` | PM / Product Owner + Scrum Master | Rust backend y Frontend | Pendiente de confirmar |
 | 2 | Frank Alejandro Torres Perez | `@Frank-Dev-Uci` | Backend / Sincronización | Pendiente de confirmar | Pendiente de confirmar |
-| 3 | Alain Daniel Beltran Sanchez | Pendiente de confirmar | Frontend / UI (Slint) | Pendiente de confirmar | Pendiente de confirmar |
+| 3 | Alain Daniel Beltran Sanchez | Pendiente de confirmar | Frontend / UI (Dioxus) | Pendiente de confirmar | Pendiente de confirmar |
 | 4 | William Rafael Melian Quintana | `@Williammelian` | QA / Pruebas | Rust backend e implementación | Pendiente de confirmar |
 | 5 | Roymar Ramondys Silvera | `@roymarxd06-art` | DevOps / GitHub | Pendiente de confirmar | Pendiente de confirmar |
 | 6 | Luis Miguel Herrera Pena | Pendiente de confirmar | Backend / Sincronización (apoyo a Frank) | Pendiente de confirmar | Pendiente de confirmar |
