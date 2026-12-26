@@ -268,3 +268,4 @@ h3 { margin: 24px 0 10px; font-size: 15px; color: #a6adc8; }
 .sync-numero { font-size: 54px; font-weight: 700; color: #f9e2af; margin: 8px 0 0; }
 .sync-texto { font-size: 13px; color: #a6adc8; margin-bottom: 18px; }
 "#;
+mod db;
