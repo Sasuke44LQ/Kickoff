@@ -32,6 +32,15 @@ pub struct Venta {
     pub creado_en: String,
 }
 
+#[derive(Debug, Clone)]
+pub struct OperacionOutbox {
+    pub operacion_id: String,
+    pub tipo: String,
+    pub entidad_id: String,
+    pub estado: String,
+    pub creado_en: String,
+}
+
 pub fn abrir_conexion<P: AsRef<Path>>(ruta: P) -> Result<Connection> {
     let conn = Connection::open(ruta)?;
     conn.pragma_update(None, "foreign_keys", "ON")?;
@@ -83,10 +92,27 @@ pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
                 FOREIGN KEY(cliente_id) REFERENCES clientes(id)
             );",
         )?;
-
         tx.execute(
             "INSERT INTO schema_migrations (version, applied_at) VALUES (?1, datetime('now'))",
             params![1],
+        )?;
+        tx.commit()?;
+    }
+
+    if version_actual < 2 {
+        let tx = conn.transaction()?;
+        tx.execute_batch(
+            "CREATE TABLE outbox_operaciones (
+                operacion_id TEXT PRIMARY KEY,
+                tipo TEXT NOT NULL,
+                entidad_id TEXT NOT NULL,
+                estado TEXT NOT NULL DEFAULT 'pendiente',
+                creado_en TEXT NOT NULL
+            );",
+        )?;
+        tx.execute(
+            "INSERT INTO schema_migrations (version, applied_at) VALUES (?1, datetime('now'))",
+            params![2],
         )?;
         tx.commit()?;
     }
@@ -131,6 +157,51 @@ pub fn insertar_venta_pendiente(
         params![id, cliente_id, total_centavos],
     )?;
     Ok(id)
+}
+
+pub fn registrar_venta_offline(
+    conn: &mut Connection,
+    operacion_id: &str,
+    cliente_id: Option<&str>,
+    total_centavos: i64,
+) -> Result<bool> {
+    let tx = conn.transaction()?;
+    let insertadas = tx.execute(
+        "INSERT OR IGNORE INTO outbox_operaciones (operacion_id, tipo, entidad_id, estado, creado_en)
+         VALUES (?1, 'venta', ?1, 'pendiente', datetime('now'))",
+        params![operacion_id],
+    )?;
+
+    if insertadas == 0 {
+        return Ok(false);
+    }
+
+    tx.execute(
+        "INSERT INTO ventas (id, cliente_id, total_centavos, estado_sync, creado_en)
+         VALUES (?1, ?2, ?3, 'pendiente', datetime('now'))",
+        params![operacion_id, cliente_id, total_centavos],
+    )?;
+    tx.commit()?;
+    Ok(true)
+}
+
+pub fn listar_outbox_pendientes(conn: &Connection) -> Result<Vec<OperacionOutbox>> {
+    let mut stmt = conn.prepare(
+        "SELECT operacion_id, tipo, entidad_id, estado, creado_en
+         FROM outbox_operaciones
+         WHERE estado = 'pendiente'
+         ORDER BY creado_en ASC",
+    )?;
+    let rows = stmt.query_map([], |row| {
+        Ok(OperacionOutbox {
+            operacion_id: row.get(0)?,
+            tipo: row.get(1)?,
+            entidad_id: row.get(2)?,
+            estado: row.get(3)?,
+            creado_en: row.get(4)?,
+        })
+    })?;
+    rows.collect()
 }
 
 pub fn listar_clientes(conn: &Connection) -> Result<Vec<Cliente>> {
@@ -202,7 +273,7 @@ mod tests {
                 r.get(0)
             })
             .unwrap();
-        assert_eq!(version, 1);
+        assert_eq!(version, 2);
     }
 
     #[test]
@@ -234,6 +305,48 @@ mod tests {
             assert_eq!(productos[0].precio_centavos, 1200);
             assert_eq!(ventas.len(), 1);
             assert_eq!(ventas[0].estado_sync, "pendiente");
+        }
+
+        let _ = std::fs::remove_file(ruta);
+    }
+
+    #[test]
+    fn test_idempotencia_venta_offline() {
+        let mut conn = abrir_conexion(":memory:").unwrap();
+        aplicar_migraciones(&mut conn).unwrap();
+
+        let op_id = Uuid::new_v4().to_string();
+        let primera = registrar_venta_offline(&mut conn, &op_id, None, 2500).unwrap();
+        let segunda = registrar_venta_offline(&mut conn, &op_id, None, 2500).unwrap();
+
+        assert!(primera);
+        assert!(!segunda);
+
+        let ventas = listar_ventas(&conn).unwrap();
+        let outbox = listar_outbox_pendientes(&conn).unwrap();
+        assert_eq!(ventas.len(), 1);
+        assert_eq!(outbox.len(), 1);
+        assert_eq!(ventas[0].estado_sync, "pendiente");
+        assert_eq!(outbox[0].operacion_id, op_id);
+    }
+
+    #[test]
+    fn test_outbox_sobrevive_al_reinicio() {
+        let ruta = ruta_temporal();
+        let op_id = Uuid::new_v4().to_string();
+
+        {
+            let mut conn = abrir_conexion(&ruta).unwrap();
+            aplicar_migraciones(&mut conn).unwrap();
+            assert!(registrar_venta_offline(&mut conn, &op_id, None, 3000).unwrap());
+        }
+
+        {
+            let conn = abrir_conexion(&ruta).unwrap();
+            let outbox = listar_outbox_pendientes(&conn).unwrap();
+            assert_eq!(outbox.len(), 1);
+            assert_eq!(outbox[0].operacion_id, op_id);
+            assert_eq!(outbox[0].estado, "pendiente");
         }
 
         let _ = std::fs::remove_file(ruta);
