@@ -14,7 +14,7 @@ La issue #3 (H1) exige CI con `cargo fmt/clippy/build/test`, flujo `main` + rama
 
 ## Cambio
 
-- Workflow `.github/workflows/ci.yml` con job `rust`: `fmt --check`, `clippy --all-targets --locked -- -D warnings`, `build --locked` y `test --locked` (verde en el head de la PR).
+- Workflow `.github/workflows/ci.yml` con job `rust`: `fmt --check`, `clippy --all-targets --locked -- -D warnings`, `build --locked` y `test --locked`. Tras rebase sobre `main` (que ya incluye Dioxus, ADR-010), se añadieron las dependencias de sistema GTK/WebKit en el runner Linux (R4) y `permissions`/`concurrency`.
 - Plantilla `.github/pull_request_template.md` ampliada con la checklist completa: arranque sin red, prueba con red cortada y tras reiniciar, SQLite local, outbox con UUID estable, idempotencia, reanudación de sincronización, regla de conflictos y sincronía documental.
 - `docs/flujo-git.md`: añade CODEOWNERS, revisión `revisor-pr`, CI como gate y aprobación del PM.
 
