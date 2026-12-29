@@ -30,15 +30,6 @@ pub struct Venta {
     pub creado_en: String,
 }
 
-<<<<<<< HEAD
-pub fn abrir_conexion<P: AsRef<Path>>(ruta: P) -> Result<Connection> {
-    let conn = Connection::open(ruta)?;
-    conn.pragma_update(None, "foreign_keys", "ON")?;
-    Ok(conn)
-}
-
-pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
-=======
 /// Operación persistida en la cola outbox (H3). `entidad_id == operacion_id == ventas.id`.
 #[derive(Debug, Clone)]
 pub struct OperacionOutbox {
@@ -54,7 +45,6 @@ pub struct OperacionOutbox {
 
 pub fn abrir_conexion<P: AsRef<Path>>(ruta: P) -> Result<Connection> {
     let conn = Connection::open(ruta)?;
->>>>>>> issue-5
     conn.pragma_update(None, "foreign_keys", "ON")?;
     let foreign_keys: i64 = conn.query_row("PRAGMA foreign_keys", [], |row| row.get(0))?;
     if foreign_keys != 1 {
@@ -62,15 +52,11 @@ pub fn abrir_conexion<P: AsRef<Path>>(ruta: P) -> Result<Connection> {
             "no se pudo activar foreign_keys".to_string(),
         ));
     }
-<<<<<<< HEAD
-
-=======
     conn.busy_timeout(std::time::Duration::from_secs(5))?;
     Ok(conn)
 }
 
 pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
->>>>>>> issue-5
     conn.execute_batch(
         "CREATE TABLE IF NOT EXISTS schema_migrations (
             version INTEGER PRIMARY KEY,
@@ -84,11 +70,7 @@ pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
         |row| row.get(0),
     )?;
 
-<<<<<<< HEAD
-    if version_actual > 1 {
-=======
     if version_actual > 2 {
->>>>>>> issue-5
         return Err(rusqlite::Error::InvalidParameterName(
             "la version del esquema es incompatible con esta aplicacion".to_string(),
         ));
@@ -126,10 +108,6 @@ pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
             CREATE INDEX IF NOT EXISTS idx_ventas_cliente_id ON ventas(cliente_id);
             CREATE INDEX IF NOT EXISTS idx_ventas_estado_sync ON ventas(estado_sync);",
         )?;
-<<<<<<< HEAD
-
-=======
->>>>>>> issue-5
         tx.execute(
             "INSERT INTO schema_migrations (version, applied_at) VALUES (?1, datetime('now'))",
             params![1],
@@ -137,8 +115,6 @@ pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
         tx.commit()?;
     }
 
-<<<<<<< HEAD
-=======
     if version_actual < 2 {
         let tx = conn.transaction()?;
         tx.execute_batch(
@@ -164,7 +140,6 @@ pub fn aplicar_migraciones(conn: &mut Connection) -> Result<()> {
         tx.commit()?;
     }
 
->>>>>>> issue-5
     Ok(())
 }
 
@@ -193,20 +168,6 @@ pub fn insertar_producto(
     Ok(id)
 }
 
-<<<<<<< HEAD
-pub fn insertar_venta_pendiente(
-    conn: &Connection,
-    cliente_id: Option<&str>,
-    total_centavos: i64,
-) -> Result<String> {
-    let id = Uuid::new_v4().to_string();
-    conn.execute(
-        "INSERT INTO ventas (id, cliente_id, total_centavos, estado_sync, creado_en)
-         VALUES (?1, ?2, ?3, 'pendiente', datetime('now'))",
-        params![id, cliente_id, total_centavos],
-    )?;
-    Ok(id)
-=======
 /// Registra una venta y su operación outbox en la misma transacción.
 /// Devuelve `true` si se creó, `false` si el mismo UUID con el mismo payload ya existía.
 /// Un UUID repetido con payload distinto es un error (no se altera el original).
@@ -331,7 +292,6 @@ pub fn listar_outbox_pendientes(conn: &Connection) -> Result<Vec<OperacionOutbox
         })
     })?;
     rows.collect()
->>>>>>> issue-5
 }
 
 pub fn listar_clientes(conn: &Connection) -> Result<Vec<Cliente>> {
@@ -369,12 +329,8 @@ pub fn listar_productos(conn: &Connection) -> Result<Vec<Producto>> {
 
 pub fn listar_ventas(conn: &Connection) -> Result<Vec<Venta>> {
     let mut stmt = conn.prepare(
-<<<<<<< HEAD
-        "SELECT id, cliente_id, total_centavos, estado_sync, creado_en FROM ventas ORDER BY creado_en DESC",
-=======
         "SELECT id, cliente_id, total_centavos, estado_sync, creado_en
          FROM ventas ORDER BY creado_en DESC, id DESC",
->>>>>>> issue-5
     )?;
     let rows = stmt.query_map([], |row| {
         Ok(Venta {
@@ -408,37 +364,21 @@ mod tests {
                 r.get(0)
             })
             .unwrap();
-<<<<<<< HEAD
-        assert_eq!(version, 1);
-=======
         assert_eq!(version, 2);
->>>>>>> issue-5
     }
 
     #[test]
     fn test_persistencia_sobrevive_al_reinicio() {
         let ruta = ruta_temporal();
-<<<<<<< HEAD
-=======
         let op_id = Uuid::new_v4().to_string();
->>>>>>> issue-5
 
         {
             let mut conn = abrir_conexion(&ruta).unwrap();
             aplicar_migraciones(&mut conn).unwrap();
 
             let cliente_id = insertar_cliente(&conn, "Ana").unwrap();
-<<<<<<< HEAD
-            let producto_id = insertar_producto(&conn, "Café", 1200, 5).unwrap();
-            let venta_id = insertar_venta_pendiente(&conn, Some(&cliente_id), 1200).unwrap();
-
-            assert!(!cliente_id.is_empty());
-            assert!(!producto_id.is_empty());
-            assert!(!venta_id.is_empty());
-=======
             let _producto_id = insertar_producto(&conn, "Café", 1200, 5).unwrap();
             assert!(registrar_venta_offline(&mut conn, &op_id, Some(&cliente_id), 1200).unwrap());
->>>>>>> issue-5
         }
 
         {
@@ -447,10 +387,7 @@ mod tests {
             let clientes = listar_clientes(&conn).unwrap();
             let productos = listar_productos(&conn).unwrap();
             let ventas = listar_ventas(&conn).unwrap();
-<<<<<<< HEAD
-=======
             let outbox = listar_outbox_pendientes(&conn).unwrap();
->>>>>>> issue-5
 
             assert_eq!(clientes.len(), 1);
             assert_eq!(clientes[0].nombre, "Ana");
@@ -458,25 +395,12 @@ mod tests {
             assert_eq!(productos[0].precio_centavos, 1200);
             assert_eq!(ventas.len(), 1);
             assert_eq!(ventas[0].estado_sync, "pendiente");
-<<<<<<< HEAD
-=======
             assert_eq!(outbox.len(), 1);
             assert_eq!(outbox[0].operacion_id, op_id);
->>>>>>> issue-5
         }
 
         let _ = std::fs::remove_file(ruta);
     }
-<<<<<<< HEAD
-    #[test]
-    fn test_rechaza_cliente_fk_invalida() {
-        let mut conn = abrir_conexion(":memory:").unwrap();
-        aplicar_migraciones(&mut conn).unwrap();
-
-        let resultado = insertar_venta_pendiente(&conn, Some("cliente-inexistente"), 1200);
-
-        assert!(resultado.is_err());
-=======
 
     #[test]
     fn test_rechaza_cliente_fk_invalida_y_no_encola() {
@@ -490,7 +414,6 @@ mod tests {
         assert!(resultado.is_err());
         assert_eq!(listar_ventas(&conn).unwrap().len(), 0);
         assert_eq!(listar_outbox_pendientes(&conn).unwrap().len(), 0);
->>>>>>> issue-5
     }
 
     #[test]
@@ -498,11 +421,7 @@ mod tests {
         let mut conn = abrir_conexion(":memory:").unwrap();
         aplicar_migraciones(&mut conn).unwrap();
 
-<<<<<<< HEAD
-        let resultado = insertar_venta_pendiente(&conn, None, -1);
-=======
         let resultado = registrar_venta_offline(&mut conn, &Uuid::new_v4().to_string(), None, -1);
->>>>>>> issue-5
 
         assert!(resultado.is_err());
     }
@@ -527,8 +446,6 @@ mod tests {
 
         assert!(resultado.is_err());
     }
-<<<<<<< HEAD
-=======
 
     #[test]
     fn test_idempotencia_venta_offline() {
@@ -612,5 +529,4 @@ mod tests {
 
         let _ = std::fs::remove_file(ruta);
     }
->>>>>>> issue-5
 }
