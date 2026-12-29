@@ -30,6 +30,7 @@ docs/
 ├── reunion-inicial.md              # guion y acta del kickoff
 ├── historial-cambios.md            # registro de cambios con IDs CAM-0001…
 ├── cambios/                        # registros de cambio redactados desde la plantilla
+├── flujo-seguimiento.md            # estados y trazabilidad del tablero
 ├── actas/                          # (previsto) YYYY-MM-DD-<planning|daily|review|retro>.md
 └── plantillas/
     ├── plantilla-cambio.md         # obligatoria para cambios bajo control de versiones
@@ -47,6 +48,7 @@ docs/
 | `riesgos.md` | Impacto, mitigación, responsable y estado | Aparece o se cierra un riesgo | Agente PM |
 | `reunion-inicial.md` | Guion y acta del kickoff | Se celebra o se cierra la reunión | Agente PM |
 | `historial-cambios.md` | ID, fecha, tipo, resumen, ADR, archivos, commit/PR | Se completa un cambio | Agente PM |
+| `flujo-seguimiento.md` | Estados operativos `Todo → En progreso → En revisión → Done`, responsables y gates | Cambia el flujo del tablero o la DoD | Agente PM |
 | `cambios/` | Registros detallados de cambios preparados con la plantilla | Se documenta un cambio | Agente PM |
 | `plantillas/` | Plantillas reutilizables | Cambia el formato de cambio o PR | Agente PM |
 
