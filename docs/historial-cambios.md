@@ -26,6 +26,8 @@ Registro de cambios del proyecto bajo control de versiones. Formato obligatorio:
 | CAM-0016 | 2026-12-23 | decisión | Cambio de framework de UI: Slint → Dioxus, con requisitos de despliegue Windows/Linux | ADR-010 | `docs/decisiones.md`, `docs/plan-de-proyecto.md`, `docs/riesgos.md`, `docs/equipo.md`, `docs/cambios/CAM-0016-cambio-ui-dioxus.md`, `src/main.rs`, `Cargo.toml`, `Cargo.lock` | Aceptado | `e6952ff` + `1f7b41d` + `90922b1`; PR #11 mergeada → `726ccf4` |
 | CAM-0017 | 2026-12-26 | documento | Reflexión sobre uso de IA en backend (H2/H3); entrega de Frank | N/A | `docs/uso-ia-backend.md`, `docs/cambios/CAM-0017-uso-ia-backend.md`, `docs/historial-cambios.md` | Aceptado | PR #14 mergeada → `439e470` |
 
+| CAM-0018 | 2026-12-27 | decisión | Modelo local SQLite con migraciones y pruebas offline (H2) | ADR-002, ADR-003, ADR-010 | `Cargo.toml`, `Cargo.lock`, `src/lib.rs`, `src/db.rs`, `docs/historial-cambios.md`, `docs/cambios/CAM-0018-modelo-sqlite-h2.md` | Aceptado | PR #12 |
+
 ## Convención para nuevas entradas
 
 1. Copiar `plantillas/plantilla-cambio.md` con el siguiente ID correlativo.
