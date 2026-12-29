@@ -31,6 +31,7 @@ docs/
 ├── historial-cambios.md            # registro de cambios con IDs CAM-0001…
 ├── cambios/                        # registros de cambio redactados desde la plantilla
 ├── flujo-seguimiento.md            # estados y trazabilidad del tablero
+├── plan-desarrollo-app.md          # plan de desarrollo completo con fases y tareas
 ├── actas/                          # (previsto) YYYY-MM-DD-<planning|daily|review|retro>.md
 └── plantillas/
     ├── plantilla-cambio.md         # obligatoria para cambios bajo control de versiones
@@ -43,6 +44,7 @@ docs/
 |---|---|---|---|
 | `arquitectura-documentacion.md` | Estructura, convenciones, flujo de cambio y DoD documental | Cambia el proceso documental | Agente PM |
 | `plan-de-proyecto.md` | Visión, épicas, historias, sprints, estimaciones, dependencias y DoD | Sprint planning, cambio de alcance o cierre de sprint | Agente PM |
+| `plan-desarrollo-app.md` | Plan de desarrollo completo con fases, tareas, estimaciones y criterios de aceptación | Cambio de alcance, nueva fase o sprint planning | Agente PM |
 | `equipo.md` | Nombres, usernames, capacidades, disponibilidad y RACI | Cambia el equipo o la disponibilidad | Agente PM |
 | `decisiones.md` | ADRs con estado | Se toma, revierte o reemplaza una decisión | Agente PM |
 | `riesgos.md` | Impacto, mitigación, responsable y estado | Aparece o se cierra un riesgo | Agente PM |
