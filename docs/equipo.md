@@ -77,3 +77,24 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 
 ### PM (Jose) - 1 issue:
 - #19: Documentación técnica
+
+## Cambio de rol - Roymar (2026-12-30)
+
+**Roymar (roymarxd06-art)** ahora es **apoyo de Frank (Backend)** además de sus tareas de DevOps.
+
+### Distribución actualizada:
+
+**Frank (Backend) + Roymar (apoyo) - 7 issues:**
+- #16: Extender modelo SQLite (P0) - Solo Frank
+- #17: Modelo de dominio (P0) - Solo Frank
+- #18: Capa de persistencia (P0) - Solo Frank
+- #20: Exportación IPV - Frank + Roymar
+- #21: Importación Excel - Frank + Roymar
+- #22: Backups locales y nube - Frank + Roymar
+- #23: Registro de usuarios - Solo Frank
+
+**Roymar (DevOps) - 2 issues:**
+- #31: Validación completa en Windows
+- #32: Mantenimiento y mejora del CI/CD
+
+**Nota:** Las tareas críticas (#16-#18) son solo de Frank para mantener el foco. Roymar apoya en tareas complementarias (#20-#22) donde su experiencia en DevOps es útil.
