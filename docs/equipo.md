@@ -35,3 +35,45 @@ Decisión vigente: [ADR-007](decisiones.md#adr-007--equipo-de-6-personas-y-pm-co
 - Disponibilidad real de los 6 (define la capacidad del Sprint 1).
 - Experiencia concreta de Frank, Alain, Roymar y Luis Miguel.
 - Quién facilita la retrospectiva en cada sprint (se propone rotar entre QA y DevOps).
+
+## Actualización de usernames - 2026-12-30
+
+| Persona | Username GitHub | Estado |
+|---------|----------------|--------|
+| Jose Roberto Rosell Cabrera (PM) | Sasuke44LQ | ✓ Confirmado |
+| Frank (Backend) | Frank-Dev-Uci | ✓ Confirmado |
+| Alain Beltran (Frontend) | AlainBeltran | ✓ Confirmado |
+| William Melian (QA) | WilliamMelian | ✓ Confirmado (invitación pendiente) |
+| Roymar (DevOps) | roymarxd06-art | ✓ Confirmado |
+| Luis Miguel Herrera Pena (Backend apoyo) | No disponible | ✗ No participa |
+
+## Distribución de issues - Fase 1
+
+### Frank (Backend) - 7 issues:
+- #16: Extender modelo SQLite (P0)
+- #17: Modelo de dominio (P0)
+- #18: Capa de persistencia (P0)
+- #20: Exportación IPV
+- #21: Importación Excel
+- #22: Backups locales y nube
+- #23: Registro de usuarios
+
+### Alain (Frontend) - 7 issues:
+- #24: Dashboard con estadísticas
+- #25: Módulo de ventas
+- #26: Módulo de compras
+- #27: Módulo de gastos
+- #28: Configuración (idioma, moneda, tema)
+- #29: Configuración de cuenta
+- #30: Guía de usuario
+
+### Roymar (DevOps) - 2 issues:
+- #31: Validación completa en Windows
+- #32: Mantenimiento y mejora del CI/CD
+
+### William (QA) - 2 issues:
+- #33: Testing exhaustivo de la aplicación
+- #34: Establecer procesos de QA
+
+### PM (Jose) - 1 issue:
+- #19: Documentación técnica
