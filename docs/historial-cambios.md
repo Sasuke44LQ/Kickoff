@@ -33,3 +33,4 @@ Registro de cambios del proyecto bajo control de versiones. Formato obligatorio:
 2. Rellenar todos los campos; marcar lo desconocido como *Pendiente*.
 3. Añadir una fila a la tabla con el mismo ID.
 4. Completar *Commit / PR* cuando el cambio se versione.
+| CAM-0021 | 2026-12-30 | documento | Plan consolidado Fase 1 + README + limpieza docs | N/A | `docs/plan-consolidado-fase1.md`, `README.md`, `docs/diagrama-er-sqlite.md`, `docs/uso-ia-backend.md` (eliminado), `docs/plan-desarrollo-app.md`, `docs/riesgos.md`, `docs/arquitectura-documentacion.md` | Aceptado | Pendiente de commit |

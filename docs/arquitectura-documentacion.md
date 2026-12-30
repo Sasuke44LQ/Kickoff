@@ -32,10 +32,42 @@ docs/
 ├── cambios/                        # registros de cambio redactados desde la plantilla
 ├── flujo-seguimiento.md            # estados y trazabilidad del tablero
 ├── plan-desarrollo-app.md          # plan de desarrollo completo con fases y tareas
+├── diagrama-er-sqlite.md           # diagrama entidad-relación de la base de datos
 ├── actas/                          # (previsto) YYYY-MM-DD-<planning|daily|review|retro>.md
 └── plantillas/
     ├── plantilla-cambio.md         # obligatoria para cambios bajo control de versiones
     └── plantilla-pr.md             # (previsto) checklist de PR con pruebas offline
+```
+
+## Estructura de `src/` (código fuente)
+
+```text
+src/
+├── main.rs                         # punto de entrada Dioxus (UI)
+├── lib.rs                          # librería Rust (exponer módulos)
+├── ui/                             # componentes Dioxus (Phase 2)
+│   ├── mod.rs
+│   ├── ventas.rs                   # pantallas de ventas
+│   ├── inventario.rs               # pantallas de inventario
+│   ├── clientes.rs                 # pantallas de clientes
+│   └── dashboard.rs                # dashboard de resumen
+├── domain/                         # lógica de negocio (Phase 1)
+│   ├── mod.rs
+│   ├── venta.rs                    # struct Venta y reglas
+│   ├── producto.rs                 # struct Producto y reglas
+│   ├── cliente.rs                  # struct Cliente y reglas
+│   └── operacion_outbox.rs         # struct OperacionOutbox y reglas
+├── persistencia/                   # capa de acceso a datos (Phase 1)
+│   ├── mod.rs
+│   ├── db.rs                       # conexiones y migraciones
+│   ├── inventario.rs               # CRUD inventario
+│   ├── transacciones.rs            # CRUD transacciones
+│   ├── usuarios.rs                 # CRUD usuarios
+│   ├── configuracion.rs            # CRUD configuración
+│   └── outbox.rs                   # cola outbox
+└── sync/                           # sincronización offline→online (Phase 3)
+    ├── mod.rs
+    └── motor.rs                    # motor de sync
 ```
 
 ## Mapa de documentos
